@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "191383000264",
+    "project_id": "movie-catalog-pi",
+    "storage_bucket": "movie-catalog-pi.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:191383000264:android:c5cdd367bd87b9dbd841fd",
+        "android_client_info": {
+          "package_name": "com.example.movie_catalog_pi"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCBVP0GzCe6n_mEcu-dLwA0bUtTjQYDsfs"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
