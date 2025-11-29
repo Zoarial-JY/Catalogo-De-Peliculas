@@ -1,16 +1,84 @@
-# movie_catalog_pi
+# 🎬 Catálogo de Películas – Flutter + Firebase  
+Proyecto Integrador – Jesús Yael Romero Juárez
 
-A new Flutter project.
+---
 
-## Getting Started
+## 📱 Descripción del proyecto
+Esta aplicación móvil permite a los usuarios visualizar un catálogo de películas, consultar información detallada de cada título y administrar el contenido (solo para un usuario administrador).  
+El proyecto fue desarrollado con **Flutter** y utiliza **Firebase Authentication** y **Cloud Firestore** como backend.
 
-This project is a starting point for a Flutter application.
+---
 
-A few resources to get you started if this is your first Flutter project:
+## 🚀 Funcionalidades principales
 
-- [Lab: Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Cookbook: Useful Flutter samples](https://docs.flutter.dev/cookbook)
+### ✅ 1. Autenticación de usuarios  
+- Registro con correo y contraseña  
+- Inicio y cierre de sesión  
+- Implementado con FirebaseAuth  
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+---
+
+### ✅ 2. Catálogo de películas  
+- Lista de películas obtenidas desde Firestore  
+- Cada película muestra título + imagen  
+- Actualización en tiempo real mediante `StreamBuilder`  
+
+---
+
+### ✅ 3. Detalle de película  
+Incluye:
+- Título  
+- Año  
+- Director  
+- Género  
+- Sinopsis  
+- Imagen en alta resolución  
+
+---
+
+### ✅ 4. Administración del catálogo (solo admin)  
+Acceso restringido al correo administrador mediante lógica en Flutter y reglas de Firestore.
+
+Funciones:
+- ➕ Agregar películas  
+- 🗑 Eliminar películas  
+- ✏️ Editar películas (feature adicional)  
+- Campos administrables:
+  - Título  
+  - Año  
+  - Director  
+  - Género  
+  - Sinopsis  
+  - Imagen (URL)  
+
+---
+
+## 🛠 Tecnologías y herramientas utilizadas
+- Flutter SDK
+- Dart
+- Firebase Authentication
+- Cloud Firestore
+- Firebase Core
+- Android Studio / VS Code
+- Emuladores y dispositivos físicos
+
+---
+
+## 🧱 Arquitectura
+- `main.dart` – Rutas y pantallas principales  
+- `MovieCatalogScreen` – Catálogo  
+- `MovieDetailScreen` – Detalle  
+- `AdminMoviesScreen` – CRUD completo  
+- `LoginScreen` / `RegisterScreen` / `WelcomeScreen` – Autenticación  
+- `widgets/app_footer.dart` – Footer global reutilizable  
+
+---
+
+## 🔒 Seguridad
+Reglas de Firestore configuradas para permitir:
+- Lectura pública del catálogo
+- Escritura solo para un correo administrador:
+
+```js
+allow write: if request.auth != null 
+              && request.auth.token.email == "miadmin@correo.com";
